@@ -1,0 +1,12 @@
+case_id,test_case,expected,observed,pass_fail,evidence
+V01,Create a synthetic application,201: SUBMITTED,201: SUBMITTED,PASS,evidence/test-log.txt V01
+V02,List all applications,200: count=25,200: count=25,PASS,evidence/test-log.txt V02
+V03,Read one status,200: UNDER_REVIEW,200: UNDER_REVIEW,PASS,evidence/test-log.txt V03
+V04,Recruiter shortlists,200: SHORTLISTED,200: SHORTLISTED,PASS,evidence/test-log.txt V04
+V05,Missing status field,400: missing or not text: status,400: missing or not text: status,PASS,evidence/test-log.txt V05
+V06,Empty body,"400: missing or not text: application_id, role, status, submitted_date, reviewer_role","400: missing or not text: application_id, role, status, submitted_date, reviewer_role",PASS,evidence/test-log.txt V06
+V07,Candidate tries a recruiter move,403: candidate is not permitted to make this move,403: candidate is not permitted to make this move,PASS,evidence/test-log.txt V07
+V08,Duplicate application_id,409: application_id already exists,409: application_id already exists,PASS,evidence/test-log.txt V08
+V09,Skipping stages,409: cannot move from SHORTLISTED to HIRED,409: cannot move from SHORTLISTED to HIRED,PASS,evidence/test-log.txt V09
+V10,Unknown application,404: application not found,404: application not found,PASS,evidence/test-log.txt V10
+V11,No role header,"401: X-Role header must be candidate, recruiter or viewer","401: X-Role header must be candidate, recruiter or viewer",PASS,evidence/test-log.txt V11

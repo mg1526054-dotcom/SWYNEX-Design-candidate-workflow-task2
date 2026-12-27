@@ -1,0 +1,32 @@
+{
+ "states": {
+  "DRAFT":        {"candidate":"Draft",                "recruiter":"Not visible"},
+  "SUBMITTED":    {"candidate":"Application received", "recruiter":"New"},
+  "UNDER_REVIEW": {"candidate":"Under review",         "recruiter":"Screening"},
+  "SHORTLISTED":  {"candidate":"Shortlisted",          "recruiter":"Shortlist"},
+  "INTERVIEW":    {"candidate":"Interview stage",      "recruiter":"Interviewing"},
+  "OFFERED":      {"candidate":"Offer received",       "recruiter":"Offer sent"},
+  "HIRED":        {"candidate":"Hired",                "recruiter":"Hired"},
+  "REJECTED":     {"candidate":"Not selected",         "recruiter":"Rejected"},
+  "WITHDRAWN":    {"candidate":"Withdrawn",            "recruiter":"Withdrawn by candidate"},
+  "CLOSED_LEGACY":{"candidate":"Closed",               "recruiter":"Closed (outcome unknown)"}
+ },
+ "transitions": [
+  ["DRAFT","SUBMITTED","candidate"],
+  ["SUBMITTED","UNDER_REVIEW","recruiter"],
+  ["UNDER_REVIEW","SHORTLISTED","recruiter"],
+  ["SHORTLISTED","INTERVIEW","recruiter"],
+  ["INTERVIEW","OFFERED","recruiter"],
+  ["OFFERED","HIRED","candidate"],
+  ["OFFERED","WITHDRAWN","candidate"],
+  ["SUBMITTED","REJECTED","recruiter"],
+  ["UNDER_REVIEW","REJECTED","recruiter"],
+  ["SHORTLISTED","REJECTED","recruiter"],
+  ["INTERVIEW","REJECTED","recruiter"],
+  ["SUBMITTED","WITHDRAWN","candidate"],
+  ["UNDER_REVIEW","WITHDRAWN","candidate"],
+  ["SHORTLISTED","WITHDRAWN","candidate"],
+  ["INTERVIEW","WITHDRAWN","candidate"]
+ ],
+ "legacy_status_map": {"open":"SUBMITTED","pending":"UNDER_REVIEW","closed":"CLOSED_LEGACY"}
+}

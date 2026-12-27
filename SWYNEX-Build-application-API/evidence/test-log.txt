@@ -1,0 +1,56 @@
+V01 [PASS] Create a synthetic application
+POST /applications  X-Role: candidate
+body: {"application_id": "SYN-0001", "role": "agent", "status": "open", "submitted_date": "2026-12-27", "reviewer_role": "recruiter"}
+response 201: {"application_id": "SYN-0001", "role": "agent", "submitted_date": "2026-12-27", "reviewer_role": "recruiter", "state": "SUBMITTED", "candidate_view": "Application received", "recruiter_view": "New"}
+
+V02 [PASS] List all applications
+GET /applications  X-Role: recruiter
+body: null
+response 200: {"count": 25, "first": {"application_id": "APPLICATION-0001", "role": "owner", "submitted_date": "Submitted Date 1", "reviewer_role": "recruiter", "state": "UNDER_REVIEW", "candidate_view": "Under review", "recruiter_view": "Screening"}}
+
+V03 [PASS] Read one status
+GET /applications/APPLICATION-0001/status  X-Role: candidate
+body: null
+response 200: {"application_id": "APPLICATION-0001", "role": "owner", "submitted_date": "Submitted Date 1", "reviewer_role": "recruiter", "state": "UNDER_REVIEW", "candidate_view": "Under review", "recruiter_view": "Screening"}
+
+V04 [PASS] Recruiter shortlists
+PATCH /applications/APPLICATION-0001/status  X-Role: recruiter
+body: {"to_state": "SHORTLISTED"}
+response 200: {"application_id": "APPLICATION-0001", "role": "owner", "submitted_date": "Submitted Date 1", "reviewer_role": "recruiter", "state": "SHORTLISTED", "candidate_view": "Shortlisted", "recruiter_view": "Shortlist"}
+
+V05 [PASS] Missing status field
+POST /applications  X-Role: candidate
+body: {"application_id": "SYN-0001", "role": "agent", "submitted_date": "2026-12-27", "reviewer_role": "recruiter"}
+response 400: {"error": "missing or not text: status"}
+
+V06 [PASS] Empty body
+POST /applications  X-Role: candidate
+body: {}
+response 400: {"error": "missing or not text: application_id, role, status, submitted_date, reviewer_role"}
+
+V07 [PASS] Candidate tries a recruiter move
+PATCH /applications/APPLICATION-0001/status  X-Role: candidate
+body: {"to_state": "INTERVIEW"}
+response 403: {"error": "candidate is not permitted to make this move"}
+
+V08 [PASS] Duplicate application_id
+POST /applications  X-Role: candidate
+body: {"application_id": "SYN-0001", "role": "agent", "status": "open", "submitted_date": "2026-12-27", "reviewer_role": "recruiter"}
+response 409: {"error": "application_id already exists"}
+
+V09 [PASS] Skipping stages
+PATCH /applications/APPLICATION-0001/status  X-Role: recruiter
+body: {"to_state": "HIRED"}
+response 409: {"error": "cannot move from SHORTLISTED to HIRED"}
+
+V10 [PASS] Unknown application
+GET /applications/NONE/status  X-Role: viewer
+body: null
+response 404: {"error": "application not found"}
+
+V11 [PASS] No role header
+GET /applications  X-Role: None
+body: null
+response 401: {"error": "X-Role header must be candidate, recruiter or viewer"}
+
+11/11 passed

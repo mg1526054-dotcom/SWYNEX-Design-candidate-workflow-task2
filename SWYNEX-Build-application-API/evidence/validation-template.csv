@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,201: SUBMITTED,201: SUBMITTED,PASS,evidence/test-log.txt V01
+T02,Missing or empty input,400: missing or not text: status,400: missing or not text: status,PASS,evidence/test-log.txt V05
+T03,Constraint violation,403: candidate is not permitted to make this move,403: candidate is not permitted to make this move,PASS,evidence/test-log.txt V07
